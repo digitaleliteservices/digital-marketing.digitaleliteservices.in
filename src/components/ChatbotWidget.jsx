@@ -2430,12 +2430,12 @@ export const ChatbotWidget = ({
                           key={option.id || option.label}
                           type="button"
                           onClick={() => handleOptionClick(option)}
-                          className="group flex items-center gap-2 p-2.5 rounded-2xl bg-white hover:bg-orange-50/50 border border-slate-200/90 hover:border-orange-300 shadow-2xs transition-all text-left cursor-pointer"
+                          className="group flex items-center gap-2 min-w-0 px-2.5 py-2 rounded-2xl bg-white hover:bg-orange-50/50 border border-slate-200/90 hover:border-orange-300 shadow-2xs transition-all text-left cursor-pointer"
                         >
-                          <span className="w-8 h-8 rounded-xl bg-orange-50 text-orange-500 group-hover:bg-orange-100 flex items-center justify-center shrink-0 transition-colors">
-                            <OptionIcon className="w-4 h-4 stroke-[2.1]" />
+                          <span className="w-7 h-7 rounded-lg bg-orange-50 text-orange-500 group-hover:bg-orange-100 flex items-center justify-center shrink-0 transition-colors">
+                            <OptionIcon className="w-3.5 h-3.5 stroke-[2.1]" />
                           </span>
-                          <span className="text-[11px] sm:text-xs font-medium text-slate-800 leading-tight break-words">
+                          <span className="min-w-0 flex-1 text-[9px] sm:text-[10px] font-medium text-slate-800 leading-tight break-words">
                             {option.label}
                           </span>
                         </button>
