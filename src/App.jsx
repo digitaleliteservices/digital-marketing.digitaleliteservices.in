@@ -24,6 +24,7 @@ import { Footer } from './components/Footer';
 import { ConsultationModal } from './components/ConsultationModal';
 import { MandatoryLeadModal } from './components/MandatoryLeadModal';
 import { RightSideLeadPopup } from './components/RightSideLeadPopup';
+import { ChatbotWidget, ChatbotLauncherButton } from './components/ChatbotWidget';
 import { ServiceDetailModal } from './components/ServiceDetailModal';
 import { PortfolioModal } from './components/PortfolioModal';
 import { LegalModal } from './components/LegalModal';
@@ -63,8 +64,10 @@ export default function App() {
   const [detailModalService, setDetailModalService] = useState(null);
   const [portfolioModalOpen, setPortfolioModalOpen] = useState(false);
   const [legalModalType, setLegalModalType] = useState(null);
+  const [chatbotOpen, setChatbotOpen] = useState(false);
 
   const handleOpenQuoteModal = (serviceTitle) => {
+    setChatbotOpen(false);
     if (serviceTitle) {
       setSelectedServiceForQuote(serviceTitle);
     } else {
@@ -243,12 +246,36 @@ export default function App() {
         />
       </div>
 
-      {/* Floating Lead Popup on the right side of the landing page: closable and reappears */}
+      {/* Floating Lead Popup & AI Chatbot stacked on the bottom-right of the landing page */}
       <RightSideLeadPopup
         isLandingPageOpen={!mandatoryModalOpen}
         isLeadSubmitted={isLeadSubmitted}
         onLeadSubmitted={() => setIsLeadSubmitted(true)}
-        onOpenLeadModal={() => setMandatoryModalOpen(true)}
+        onOpenLeadModal={() => {
+          setChatbotOpen(false);
+          setMandatoryModalOpen(true);
+        }}
+        hideFloatingActions={chatbotOpen}
+        topAction={
+          <ChatbotLauncherButton
+            isOpen={chatbotOpen}
+            onClick={() => setChatbotOpen(true)}
+          />
+        }
+      />
+
+      <ChatbotWidget
+        isVisible={
+          !mandatoryModalOpen &&
+          !quoteModalOpen &&
+          !detailModalService &&
+          !portfolioModalOpen &&
+          legalModalType === null
+        }
+        isOpen={chatbotOpen}
+        onClose={() => setChatbotOpen(false)}
+        onOpenConsultation={() => handleOpenQuoteModal()}
+        onLeadSubmitted={() => setIsLeadSubmitted(true)}
       />
     </>
   );

@@ -27,6 +27,8 @@ export const RightSideLeadPopup = ({
   isLeadSubmitted,
   onLeadSubmitted,
   onOpenLeadModal,
+  topAction = null,
+  hideFloatingActions = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [showCallNow, setShowCallNow] = useState(false);
@@ -195,9 +197,10 @@ export const RightSideLeadPopup = ({
       aria-label="Lead Enquiry Floating Widget"
       className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3 pointer-events-auto"
     >
-      {/* Floating Call Now & Get Consultation Action Buttons */}
-      {!isOpen && (
+      {/* Floating Chatbot, Call Now & Get Consultation Action Buttons */}
+      {!isOpen && !hideFloatingActions && (
         <>
+          {topAction}
           {showCallNow && (
             <a
               href="tel:+916366930178"
