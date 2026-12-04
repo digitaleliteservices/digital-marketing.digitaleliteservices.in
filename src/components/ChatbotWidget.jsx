@@ -2108,7 +2108,7 @@ export const ChatbotWidget = ({
     <section
       role="dialog"
       aria-label="Digital Elite Services AI Chatbot"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[60] w-[calc(100vw-2rem)] sm:w-[310px] md:w-[325px] h-[min(420px,calc(100dvh-5.5rem))] bg-white text-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-12px_rgba(8,14,33,0.35),0_0_1px_1px_rgba(0,0,0,0.06)] overflow-hidden flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-200"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[60] w-[calc(100vw-2rem)] sm:w-[310px] md:w-[325px] h-[min(430px,calc(100dvh-5.5rem))] bg-white text-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-12px_rgba(8,14,33,0.35),0_0_1px_1px_rgba(0,0,0,0.06)] overflow-hidden flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-200"
     >
       {/* Header */}
       <header className="relative bg-[#080E21] text-white px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between border-b border-white/10 shrink-0">
@@ -2385,7 +2385,7 @@ export const ChatbotWidget = ({
 
             {/* Option Buttons (Pills for Sub-Service/Budget/Next Actions, 2-Column Icon Cards otherwise) */}
             {activeOptions.length > 0 && (
-              <div className="pl-9 pt-0.5 space-y-2">
+              <div className="pl-2 pt-0.5 space-y-2">
                 {qualification.step === 'chat' &&
                   hasUserMessages &&
                   lastMessage?.type !== 'next-actions' && (
@@ -2422,7 +2422,7 @@ export const ChatbotWidget = ({
                     ))}
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-1">
                     {activeOptions.map((option) => {
                       const OptionIcon = OPTION_ICONS[option.iconKey] || Sparkles;
                       return (
@@ -2430,12 +2430,12 @@ export const ChatbotWidget = ({
                           key={option.id || option.label}
                           type="button"
                           onClick={() => handleOptionClick(option)}
-                          className="group flex items-center gap-2 min-w-0 px-2.5 py-2 rounded-2xl bg-white hover:bg-orange-50/50 border border-slate-200/90 hover:border-orange-300 shadow-2xs transition-all text-left cursor-pointer"
+                          className="group flex items-center gap-1.5 min-w-0 px-1.5 py-1 rounded-lg bg-white hover:bg-orange-50/50 border border-slate-200/90 hover:border-orange-300 shadow-2xs transition-all text-left cursor-pointer"
                         >
-                          <span className="w-7 h-7 rounded-lg bg-orange-50 text-orange-500 group-hover:bg-orange-100 flex items-center justify-center shrink-0 transition-colors">
-                            <OptionIcon className="w-3.5 h-3.5 stroke-[2.1]" />
+                          <span className="w-5 h-5 rounded-md bg-orange-50 text-orange-500 group-hover:bg-orange-100 flex items-center justify-center shrink-0 transition-colors">
+                            <OptionIcon className="w-3 h-3 stroke-[2.1]" />
                           </span>
-                          <span className="min-w-0 flex-1 text-[9px] sm:text-[10px] font-medium text-slate-800 leading-tight break-words">
+                          <span className="min-w-0 flex-1 text-[9px] font-medium text-slate-800 leading-tight break-words">
                             {option.label}
                           </span>
                         </button>
@@ -2525,8 +2525,8 @@ export const ChatbotWidget = ({
               </button>
             </div>
 
-            <div className="flex items-center justify-between px-1 text-[10px] text-slate-400">
-              <span>Enter to send • Shift+Enter for new line</span>
+            <div className="flex items-center justify-between gap-2 px-1 text-[9px] text-slate-400 whitespace-nowrap">
+              <span className="truncate">Enter to send • Shift+Enter for new line</span>
               {onOpenConsultation && (
                 <button
                   type="button"
@@ -2534,10 +2534,10 @@ export const ChatbotWidget = ({
                     onClose?.();
                     onOpenConsultation();
                   }}
-                  className="inline-flex items-center gap-0.5 font-semibold text-amber-700 hover:text-amber-800 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-0.5 shrink-0 font-semibold text-amber-700 hover:text-amber-800 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span>Book Consultation</span>
-                  <ArrowUpRight className="w-3 h-3" />
+                  <ArrowUpRight className="w-3 h-3 shrink-0" />
                 </button>
               )}
             </div>
